@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090b">
+    <title>Aurora — Private Web Proxy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="shell">
+      <nav class="topbar" aria-label="Primary navigation">
+        <button class="brand" id="homeButton" type="button" aria-label="Go home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z"/><path d="m3 7 9 4.5L21 7M12 11.5v10"/></svg>
+          </span>
+          <span>Aurora</span>
+        </button>
+        <div class="nav-actions">
+          <button class="icon-button" id="themeButton" type="button" aria-label="Toggle theme">
+            <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <section class="hero" id="homeView">
+        <div class="status-pill"><span></span> All systems operational</div>
+        <h1>Explore the web,<br><span>without limits.</span></h1>
+        <p class="subtitle">Fast, private browsing from a beautiful new tab.</p>
+
+        <form class="search-wrap" id="searchForm">
+          <label class="search-box" for="searchInput">
+            <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="searchInput" name="query" type="text" autocomplete="off" placeholder="Search or enter a website" aria-label="Search or enter a website">
+            <button class="go-button" type="submit" aria-label="Go">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </label>
+        </form>
+
+        <div class="suggestions" aria-label="Quick links">
+          <button type="button" data-url="https://duckduckgo.com"><span class="favicon ddg">D</span><span>DuckDuckGo</span></button>
+          <button type="button" data-url="https://en.wikipedia.org"><span class="favicon wiki">W</span><span>Wikipedia</span></button>
+          <button type="button" data-url="https://github.com"><span class="favicon github">G</span><span>GitHub</span></button>
+          <button type="button" data-url="https://www.reddit.com"><span class="favicon reddit">R</span><span>Reddit</span></button>
+        </div>
+      </section>
+
+      <section class="browser" id="browserView" hidden>
+        <div class="browser-bar">
+          <button class="browser-control" id="backButton" type="button" aria-label="Go back">
+            <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button class="browser-control" id="reloadButton" type="button" aria-label="Reload">
+            <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></svg>
+          </button>
+          <div class="address-pill">
+            <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <input id="addressInput" type="text" aria-label="Address">
+          </div>
+          <button class="browser-control" id="browserGo" type="button" aria-label="Go">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <iframe id="browserFrame" title="Proxied website" sandbox="allow-forms allow-scripts allow-popups allow-downloads"></iframe>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
